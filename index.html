@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Yo'liman — Toshkent shahri uchun qulay transport ma'lumot platformasi."
+    />
+    <title>Yo'liman — Transport platformasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <a class="brand" href="#" aria-label="Yo'liman bosh sahifasi">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="4" width="22" height="24" rx="7" stroke="currentColor" stroke-width="2.4" />
+              <path d="M10 10.5h12M10 15.5h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="10.5" cy="23" r="1.8" fill="currentColor" />
+              <circle cx="21.5" cy="23" r="1.8" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Yo'liman</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Asosiy navigatsiya">
+          <a class="active" href="#features">Imkoniyatlar</a>
+          <a href="#how-it-works">Qanday ishlaydi</a>
+          <a href="#about">Biz haqimizda</a>
+          <a href="#contact">Bog'lanish</a>
+        </nav>
+        <nav class="app-nav" id="app-nav" aria-label="Avtobuslar bo'limi" hidden>
+          <a class="active" href="#bus-app">Avtobuslar</a>
+        </nav>
+
+        <div class="background-picker">
+          <button class="background-toggle" type="button" aria-label="Fon rangini o'zgartirish" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5Z" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="7.5" cy="11" r="1" fill="currentColor"/>
+              <circle cx="10" cy="7.5" r="1" fill="currentColor"/>
+              <circle cx="15" cy="8" r="1" fill="currentColor"/>
+            </svg>
+            <span>Fon</span>
+          </button>
+          <div class="background-options" id="background-options" hidden aria-label="Fon rangini tanlang">
+            <button type="button" data-background="#ffffff" aria-label="Oq fon" title="Oq"></button>
+            <button type="button" data-background="#e1f4e9" aria-label="Yashil fon" title="Yashil"></button>
+            <button type="button" data-background="#e0edff" aria-label="Ko'k fon" title="Ko'k"></button>
+            <button type="button" data-background="#fff0dc" aria-label="Iliq fon" title="Iliq"></button>
+            <button type="button" data-background="#efe3fa" aria-label="Binafsha fon" title="Binafsha"></button>
+          </div>
+        </div>
+
+        <div class="auth-actions" aria-label="Hisob">
+          <button class="login-button" type="button" data-auth="login">Kirish</button>
+          <button class="register-button" type="button" data-auth="register">Ro'yxatdan o'tish</button>
+        </div>
+
+        <button class="menu-button" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div id="landing-content">
+      <section class="hero">
+        <div class="hero-glow hero-glow-left"></div>
+        <div class="hero-glow hero-glow-right"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Toshkent shahri uchun smart transport platformasi</p>
+            <h1>Shahar ichida harakatni<br />bir sahifada boshqaring</h1>
+            <p class="hero-subtitle">
+              Yo'liman yo'lovchilarga shahar transporti haqida qulay, tushunarli
+              va birlashtirilgan ma'lumot olish imkonini beradi. O'rganish oson,
+              foydalanish tez, ma'lumotlar esa hamma uchun ochiq.
+            </p>
+            <div class="hero-actions">
+              <a class="hero-primary" href="#features">Platformani o'rganing</a>
+              <a class="hero-secondary" href="#features">Platformani tanishing</a>
+            </div>
+          </div>
+
+          <div class="platform-preview" aria-label="Yo'liman platformasi haqida">
+            <div class="preview-header">
+              <div>
+                <span>Yo'liman</span>
+                <small>Transport platformasi</small>
+              </div>
+              <span class="preview-live">MVP ko'rinishi</span>
+            </div>
+            <div class="preview-map">
+              <span class="map-line map-line-a"></span>
+              <span class="map-line map-line-b"></span>
+              <span class="map-line map-line-c"></span>
+              <span class="map-point point-a"></span>
+              <span class="map-point point-b"></span>
+              <span class="map-point point-c"></span>
+              <span class="map-point point-d"></span>
+            </div>
+            <div class="preview-stats">
+              <div><strong>Sodda</strong><span>Interfeys</span></div>
+              <div><strong>1</strong><span>Yagona platforma</span></div>
+              <div><strong>24/7</strong><span>Kirish qulayligi</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-section" id="platform">
+        <div class="container story-grid">
+          <div class="story-main">
+            <p class="section-kicker">Platforma haqida</p>
+            <h2>Yo'liman — shahar transportini tushunarli qiluvchi raqamli yordamchi</h2>
+            <p>
+              Yo'liman transport ma'lumotlarini bir joyda to'playdi va yo'lovchining
+              kundalik qarorlarini tezlashtiradi. Qaysi hududga borish kerakligi,
+              qaysi bekatdan chiqish qulayligi yoki yo'nalish haqida ma'lumotni
+              izlashda bir nechta manba o'rniga bitta platformadan foydalanish mumkin.
+            </p>
+            <p>
+              Platforma oddiy foydalanuvchi, talabalar, ish bilan sayohat qiluvchilar,
+              mehmonlar va shahar bo'ylab doimiy harakat qiladigan odamlar uchun mo'ljallangan.
+              Interfeys sodda, ma'lumotlar tartibli va mobil qurilmalar uchun qulay ishlab chiqiladi.
+            </p>
+          </div>
+          <div class="story-list">
+            <article>
+              <strong>Birlashtirilgan ma'lumot</strong>
+              <p>Yo'nalishlar, bekatlar, ish vaqti va harakat oralig'i bir markazda.</p>
+            </article>
+            <article>
+              <strong>Foydalanuvchiga yo'naltirilgan</strong>
+              <p>Murakkab ma'lumotlar qisqa, tushunarli va tez ko'rish mumkin bo'lgan formatda.</p>
+            </article>
+            <article>
+              <strong>Doimiy rivojlanish</strong>
+              <p>Keyingi bosqichlarda xarita, real vaqt ma'lumotlari va shaxsiy sevimli yo'nalishlar qo'shiladi.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="impact-section">
+        <div class="container">
+          <div class="impact-heading">
+            <p class="section-kicker">Platforma ko'rsatkichlari</p>
+            <h2>Katta ma'lumot, oddiy tajriba</h2>
+          </div>
+          <div class="impact-grid">
+            <article><strong>1 joyda</strong><span>Kerakli ma'lumotlar yagona platformada</span></article>
+            <article><strong>Oson</strong><span>Sodda va tez tushuniladigan interfeys</span></article>
+            <article><strong>Har qurilma</strong><span>Telefon, planshet va kompyuterga mos</span></article>
+            <article><strong>24/7</strong><span>Internet orqali istalgan vaqtda foydalanish</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="platform-section" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Nima taklif qilamiz</p>
+              <h2>Platformaning asosiy imkoniyatlari</h2>
+            </div>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-number">01</span>
+              <h3>Markazlashgan katalog</h3>
+              <p>Shahar transporti yo'nalishlari, bekatlar va vaqt jadvallari alohida-alohida emas, yagona platformada jamlanadi.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">02</span>
+              <h3>Tez va qulay ma'lumot qidiruvi</h3>
+              <p>Kerakli ma'lumotni kalit so'z bo'yicha tez topish uchun sodda va tushunarli qidiruv tajribasi yaratilgan.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">03</span>
+              <h3>Har qanday qurilmada</h3>
+              <p>Platforma telefon, planshet va kompyuter ekranlariga mos ishlaydi, shuning uchun ma'lumot hamma joyda yoningizda.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">04</span>
+              <h3>Aniq yo'nalish ma'lumoti</h3>
+              <p>Har bir yo'nalishda ish vaqti, bekatlar tartibi va harakat oralig'i kabi amaliy ma'lumotlar ko'rsatiladi.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">05</span>
+              <h3>Hisob yaratish</h3>
+              <p>Kirish va ro'yxatdan o'tish oynalari platformaning shaxsiy xizmatlar tajribasini namoyish qiladi.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">06</span>
+              <h3>Kengayuvchi platforma</h3>
+              <p>Arxitektura yangi hududlar, transport turlari, onlayn ma'lumotlar va karta funksiyalarini qo'shishga tayyor.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="audience-section" id="who-for">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Kimlar uchun?</p>
+              <h2>Shaharda harakatlanadigan har bir inson uchun</h2>
+            </div>
+          </div>
+          <div class="audience-grid">
+            <article class="audience-card">
+              <span>01</span>
+              <h3>Shahar aholisi</h3>
+              <p>Kundalik qatnovda kerakli transport ma'lumotlarini bir joydan ko'rishni istaganlar uchun.</p>
+            </article>
+            <article class="audience-card">
+              <span>02</span>
+              <h3>Talabalar va o'quvchilar</h3>
+              <p>O'qish joyiga borish-kelishni oldindan rejalashtiradigan yoshlar uchun.</p>
+            </article>
+            <article class="audience-card">
+              <span>03</span>
+              <h3>Shahar mehmonlari</h3>
+              <p>Toshkent bilan tanishayotgan va yo'l-yo'riqni oson topishni xohlaydigan mehmonlar uchun.</p>
+            </article>
+            <article class="audience-card">
+              <span>04</span>
+              <h3>Ish bilan qatnovchilar</h3>
+              <p>Har kuni turli manzillarga boradigan va safarini tartibli tashkil qilmoqchi bo'lganlar uchun.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="transparency-section">
+        <div class="container transparency-grid">
+          <div>
+            <p class="section-kicker">Ochiq va aniq</p>
+            <h2>Hozirgi imkoniyatlar va keyingi rejalar</h2>
+            <p>
+              Yo'liman hozir tanishtiruv va MVP bosqichida. Sayt platforma g'oyasi,
+              interfeysi va hisob oynalarini ko'rsatadi. Rasmiy transport jadvali
+              yoki real vaqt ma'lumotlari hozircha tizimga ulanmagan.
+            </p>
+            <p>
+              Keyingi bosqichlarda ma'lumotlarni ishonchli manbalardan ulash,
+              interaktiv xarita, shaxsiy sevimli manzillar va qulay mobil
+              foydalanish imkoniyatlarini ishlab chiqish rejalashtirilgan.
+            </p>
+          </div>
+          <div class="roadmap">
+            <article><span class="roadmap-dot current"></span><div><strong>Hozir</strong><p>Platforma tanishtiruvi, sahifa dizayni va MVP hisob oynalari.</p></div></article>
+            <article><span class="roadmap-dot"></span><div><strong>Keyingi bosqich</strong><p>Rasmiy ma'lumot manbalarini o'rganish va ma'lumotlar bazasini ulash.</p></div></article>
+            <article><span class="roadmap-dot"></span><div><strong>Kelajakda</strong><p>Xarita, yo'nalish bo'yicha kengaytirilgan qidiruv va sevimlilar.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="container how-grid">
+          <div class="how-copy">
+            <p class="section-kicker">Oddiy foydalanish</p>
+            <h2>Platformadan foydalanish uchta oddiy bosqich</h2>
+            <p>Yo'liman yodda saqlash uchun murakkab qadamlar talab qilmaydi. Platforma imkoniyatlarini bir necha oddiy qadamda o'rganishingiz mumkin.</p>
+          </div>
+          <div class="steps">
+            <article><span>1</span><div><h3>Hisob yarating</h3><p>Bepul ro'yxatdan o'ting yoki mavjud hisobingizga kiring.</p></div></article>
+            <article><span>2</span><div><h3>Platforma bilan tanishing</h3><p>Imkoniyatlar va xizmatlar haqidagi bo'limlarni ko'rib chiqing.</p></div></article>
+            <article><span>3</span><div><h3>Yangiliklarni kuzating</h3><p>Yangi funksiyalar va xizmatlar ishga tushganda ular shu yerda e'lon qilinadi.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq">
+        <div class="container faq-grid">
+          <div>
+            <p class="section-kicker">Savol-javob</p>
+            <h2>Yo'liman haqida ko'p so'raladigan savollar</h2>
+            <p>Platformaning hozirgi holati va undan foydalanish bo'yicha qisqa javoblar.</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Yo'liman nima?</summary>
+              <p>Yo'liman — Toshkent shahridagi transport ma'lumotlarini qulay va tushunarli shaklda taqdim etish uchun yaratilayotgan raqamli platforma.</p>
+            </details>
+            <details>
+              <summary>Saytdagi ma'lumotlar real vaqt rejimidami?</summary>
+              <p>Hozircha rasmiy jadval yoki real vaqt ma'lumotlari ulanmagan. Sayt hozir platforma g'oyasi va MVP interfeysini namoyish qiladi.</p>
+            </details>
+            <details>
+              <summary>Saytdan telefonda foydalansam bo'ladimi?</summary>
+              <p>Ha. Sahifa telefon, planshet va kompyuter ekranlariga moslashadi.</p>
+            </details>
+            <details>
+              <summary>Ro'yxatdan o'tish ma'lumotlari qayerda saqlanadi?</summary>
+              <p>Hozirgi demo ro'yxatdan o'tish brauzeringizda saqlanadi; u umumiy server hisobiga ulanmagan. Maxfiy yoki muhim parollarni ishlatmang.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <section class="bus-app" id="bus-app" hidden>
+        <div class="container">
+          <div class="bus-app-heading">
+            <div>
+              <p class="section-kicker">Yo'liman katalogi</p>
+              <h1>Avtobus yo'nalishlari</h1>
+              <p>Kerakli avtobus raqamini yoki yo'nalish hududini qidiring. Xarita va yo'nalishlar namuna, real GPS emas.</p>
+            </div>
+            <span class="bus-total"><strong id="bus-total">200</strong> ta yo'nalish</span>
+          </div>
+          <form class="bus-search" id="bus-search-form" role="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" />
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input id="bus-search-input" type="search" placeholder="Raqam yoki yo'nalish nomi..." aria-label="Avtobus qidirish" autocomplete="off" />
+            <button type="submit">Qidirish</button>
+          </form>
+          <div class="bus-grid" id="bus-grid" aria-live="polite"></div>
+          <p class="bus-empty" id="bus-empty" hidden>Bu qidiruv bo'yicha avtobus topilmadi.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="landing-footer">
+      <div class="container footer-grid">
+        <div class="footer-about" id="about">
+          <a class="brand footer-brand" href="#">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="5" y="4" width="22" height="24" rx="7" stroke="currentColor" stroke-width="2.4" />
+                <path d="M10 10.5h12M10 15.5h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="10.5" cy="23" r="1.8" fill="currentColor" />
+                <circle cx="21.5" cy="23" r="1.8" fill="currentColor" />
+              </svg>
+            </span>
+            <span>Yo'liman</span>
+          </a>
+          <h2>Biz haqimizda</h2>
+          <p>
+            Yo'liman — Toshkent shahri uchun zamonaviy transport ma'lumot platformasi.
+            Biz yo'lovchilar uchun yo'nalishlar, bekatlar, jadvallar va shahar
+            transportidagi muhim ma'lumotlarni birlashtirishga yordam beramiz.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h2>Sayt bo'limlari</h2>
+          <a href="#features">Imkoniyatlar</a>
+          <a href="#who-for">Kimlar uchun</a>
+          <a href="#how-it-works">Qanday ishlaydi</a>
+          <a href="#faq">Savol-javob</a>
+          <a href="#about">Biz haqimizda</a>
+          <a href="#contact">Bog'lanish</a>
+        </div>
+
+        <div class="footer-contact" id="contact">
+          <h2>Bog'lanish</h2>
+          <a href="tel:+998909023838">+998 90 902 38 38</a>
+          <a href="tel:+998909963838">+998 90 996 38 38</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yo'liman. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="auth-modal" hidden>
+      <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" aria-label="Yopish">&times;</button>
+        <h2 id="auth-title">Xush kelibsiz</h2>
+        <p class="auth-subtitle">Yo'liman hisobingiz bilan davom eting</p>
+        <form class="auth-form" id="auth-form">
+          <label class="register-only" for="full-name">
+            Ism va familiya
+            <input id="full-name" name="fullName" type="text" placeholder="Ismingizni kiriting" minlength="2" />
+          </label>
+          <label for="auth-phone">
+            Telefon raqam
+            <input id="auth-phone" name="phone" type="tel" placeholder="+998 90 000 00 00" required />
+          </label>
+          <label for="auth-password">
+            Parol
+            <input id="auth-password" name="password" type="password" placeholder="Kamida 6 ta belgi" minlength="6" required />
+          </label>
+          <button class="auth-submit" type="submit">Kirish</button>
+          <p class="auth-message" id="auth-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="map-modal" hidden>
+      <section class="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-title">
+        <button class="map-close" type="button" aria-label="Xaritani yopish">&times;</button>
+        <div class="map-modal-heading">
+          <div>
+            <p class="section-kicker">Toshkent xaritasi</p>
+            <h2 id="map-title">Avtobus yo'nalishi</h2>
+          </div>
+          <span class="map-demo-badge">Namuna xarita</span>
+        </div>
+        <p class="map-disclaimer">Bu taxminiy demo yo'nalish. Avtobusning real vaqtdagi GPS joylashuvi ko'rsatilmaydi.</p>
+        <p class="map-error" id="map-error" role="status" hidden></p>
+        <div id="route-map" role="application" aria-label="Toshkentdagi taxminiy avtobus yo'nalishi xaritasi"></div>
+        <div class="map-legend">
+          <span><i class="map-legend-start"></i>Boshlanish</span>
+          <span><i class="map-legend-end"></i>Tugash</span>
+          <a id="open-full-map" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Xaritani alohida ochish</a>
+        </div>
+      </section>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
